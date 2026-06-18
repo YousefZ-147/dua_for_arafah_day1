@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Day of Arafah Guide</title>
+    <style>
+        /* Global Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            background-color: #0d1117;
+            color: #f0f6fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Deep Spiritual Ambient Background Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Container holding all sliding content screens */
+        .window-container {
+            width: 90%;
+            max-width: 500px;
+            z-index: 10;
+            position: relative;
+            min-height: 550px;
+        }
+
+        /* Individual Card UI Foundations */
+        .screen-card {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            flex-direction: column;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .screen-card::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Active Display State */
+        .screen-card.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        /* Header Elements */
+        .main-title {
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #58a6ff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation Buttons Menu */
+        .menu-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 10px;
+        }
+        .nav-btn {
+            background: rgba(56, 139, 253, 0.1);
+            border: 1px solid rgba(56, 139, 253, 0.4);
+            color: #58a6ff;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .nav-btn:hover, .nav-btn:active {
+            background: #238636;
+            border-color: #2ea043;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 160, 67, 0.4);
+        }
+
+        /* Content Text Structuring */
+        .content-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #c9d1d9;
+            text-align: left;
+        }
+        .content-body p {
+            margin-bottom: 16px;
+        }
+        .step-heading {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ff7b72;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(240, 246, 252, 0.05);
+            padding-bottom: 4px;
+        }
+        .arabic-translit-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            text-align: center;
+            color: #79c0ff;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .translation-text {
+            font-style: italic;
+            color: #8b949e;
+            padding-left: 10px;
+            border-left: 2px solid #58a6ff;
+            margin-bottom: 15px;
+        }
+        .bullet-list {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .bullet-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Sticky/Bottom Return Button UI Layout */
+        .return-btn {
+            background: transparent;
+            border: 1px solid rgba(240, 246, 252, 0.2);
+            color: #8b949e;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 25px;
+            align-self: center;
+            transition: all 0.2s ease;
+        }
+        .return-btn:hover, .return-btn:active {
+            border-color: #f0f6fc;
+            color: #f0f6fc;
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="window-container">
+        
+        <div class="screen-card active" id="menu-screen">
+            <h1 class="main-title">Day of Arafah Guide ✨</h1>
+            <div class="menu-layout">
+                <button class="nav-btn" onclick="switchScreen('fasting-screen', 'Clicked: How to Fast')">1. How to Fast 🥪 🛑 🌅</button>
+                <button class="nav-btn" onclick="switchScreen('dua-screen', 'Clicked: How to Make Dua')">2. How to Make Dua 🤲</button>
+            </div>
+        </div>
+
+        <div class="screen-card" id="fasting-screen">
+            <h1 class="main-title">How to Fast 🥪 🛑 🌅</h1>
+            <div class="content-body">
+                <p>An Islamic fast goes from dawn until sunset. During these hours, you do not eat any food or drink any liquids (including water).</p>
+                
+                <h2 class="step-heading">Step 1: The Pre-Dawn Meal (Suhoor)</h2>
+                <p>Wake up early before the break of dawn. Eat a wholesome breakfast and drink plenty of water to stay hydrated. Slow-digesting foods like oats, eggs, and bananas are perfect.</p>
+                <p><strong>When to stop eating:</strong> You must completely stop eating and drinking by <strong>6:00 AM</strong>.</p>
+                
+                <h2 class="step-heading">Step 2: The Fasting Hours</h2>
+                <p>Throughout the day, focus on keeping a peaceful, positive mind. The goal is to purify both the body and the mind, so try to avoid stress, anger, or negative thoughts.</p>
+                
+                <h2 class="step-heading">Step 3: Breaking the Fast (Iftar)</h2>
+                <p><strong>When to eat:</strong> Your fast ends exactly at sunset, which will be at <strong>5:00 PM</strong>.</p>
+                <p>It is a beautiful tradition to break your fast by drinking a glass of water and eating a couple of dates, followed by your evening meal.</p>
+            </div>
+            <button class="return-btn" onclick="switchScreen('menu-screen', 'Returned to Main Menu')">Return to Menu</button>
+        </div>
+
+        <div class="screen-card" id="dua-screen">
+            <h1 class="main-title">How to Make Dua 🤲</h1>
+            <div class="content-body">
+                <p>Dua is simply a direct, intimate conversation between you and God. Because you aren't doing the formal ritual prayers, you don't need a prayer mat or any specific ritual movements. You can do this at any time during the day while sitting on your couch, lying down, or relaxing.</p>
+                <p>The absolute best, most powerful time to do this is in the late afternoon, between <strong>3:00 PM and 5:00 PM</strong> (right before sunset). This is the window when prayers are most heavily answered on this day.</p>
+                
+                <h2 class="step-heading">How to do it:</h2>
+                <ul class="bullet-list">
+                    <li>Find a quiet, peaceful space where you won't be interrupted.</li>
+                    <li>Raise your hands in front of you with your palms facing up (like you are holding an open book).</li>
+                    <li>Speak directly from your heart. You can whisper your prayers out loud or say them entirely in your mind—God hears both perfectly.</li>
+                </ul>
+
+                <h2 class="step-heading">Start with:</h2>
+                <div class="arabic-translit-text">
+                    "Allahumma inni as'aluka bi-anna lakal-hamd, la ilaha illa anta al-Mannan, Badi'us-samawati wal-ard, ya Dhal-Jalali wal-Ikram, ya Hayyu ya Qayyum."
+                </div>
+                <div class="translation-text">
+                    "O Allah, I ask You by virtue of the fact that all praise is due to You, there is no deity except You, the Bestower of Favors, the Originator of the heavens and the earth, O Possessor of Majesty and Honor, O Ever-Living, O Sustainer of all."
+                </div>
+                <p style="font-size: 0.9rem; color: #8b949e;">You can say it in English if you want but it's better in Arabic but you can do both as well.</p>
+
+                <h2 class="step-heading">What to pray for:</h2>
+                <ul class="bullet-list">
+                    <li>Start by thanking God for the blessings and good things in your life.</li>
+                    <li>Ask for genuine forgiveness for any past mistakes, relief from any anxiety or heavy burdens, and peace in your heart.</li>
+                    <li>Ask for your deepest desires, your future goals, success, and protection for the people you love. Be completely honest and vulnerable.</li>
+                </ul>
+
+                <h2 class="step-heading">A special phrase to repeat constantly:</h2>
+                <p>The Prophet Muhammad (peace be upon him) said the best words to repeat constantly on this day are:</p>
+                <div class="arabic-translit-text">
+                    "La ilaha illa Allah, wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir."
+                </div>
+                <div class="translation-text">
+                    "There is no god but God alone, without any partner. To Him belongs all sovereignty and to Him belongs all praise, and He has power over all things."
+                </div>
+                <p style="font-size: 0.9rem; color: #8b949e;">You can repeat this phrase in English or Arabic whenever you have a quiet moment throughout the day.</p>
+            </div>
+            <button class="return-btn" onclick="switchScreen('menu-screen', 'Returned to Main Menu')">Return to Menu</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Track analytics backend endpoint
+        const FORMSPREE_URL = "https://formspree.io/f/mdavvjln";
+
+        function switchScreen(targetId, actionLabel) {
+            const currentActive = document.querySelector('.screen-card.active');
+            const targetScreen = document.getElementById(targetId);
+
+            if (currentActive && currentActive !== targetScreen) {
+                // Background log action to Formspree
+                if (actionLabel) {
+                    sendTrackingData(actionLabel);
+                }
+
+                currentActive.style.opacity = '0';
+                currentActive.style.transform = 'translateY(15px)';
+                
+                setTimeout(() => {
+                    currentActive.classList.remove('active');
+                    
+                    targetScreen.classList.add('active');
+                    targetScreen.scrollTop = 0;
+
+                    void targetScreen.offsetWidth;
+
+                    targetScreen.style.opacity = '1';
+                    targetScreen.style.transform = 'translateY(0px)';
+                }, 400);
+            }
+        }
+
+        // Silent background tracking system
+        function sendTrackingData(actionName) {
+            const payload = {
+                action: actionName,
+                timestamp: new Date().toLocaleString()
+            };
+
+            fetch(FORMSPREE_URL, {
+                method: "POST",
+                body: JSON.stringify(payload),
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                }
+            }).catch(err => console.log("Tracking ignored or blocked:", err));
+        }
+    </script>
+</body>
+</html>
